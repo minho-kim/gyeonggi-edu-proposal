@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
     <title>경기도형 교실 안전망 구축 방안</title>
-    <meta name="description" content="[정책 제안] 유은혜 캠프의 '숨 쉬는 학교' 비전을 완성할 디지털 인지 방어 교육 및 교원 훈육 권한 시스템 이관 세부 실행안입니다.">
-    
+    <meta name="description" content="[정책 제안] 유은혜 캠프의 '숨 쉬는 학교' 비전을 완성할 학생 문해력 강화 및 교원 훈육·중재 권한 행정 이관 실행안입니다.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="경기도형 교실 안전망 구축 및 공교육 정상화 방안">
-    <meta property="og:description" content="현장 교사를 구출하고 학생을 보호하는 2대 핵심 시스템 개편 기획서. (예산 및 실행 로드맵 포함)">
-    <meta property="og:url" content="여기에_깃허브_페이지_링크를_넣어주세요">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=1200&auto=format&fit=crop"> 
+    <meta property="og:description" content="현장 교사를 구출하고 학생을 보호하는 2대 핵심 제도 개편 기획서. (목차, 예산, FAQ 포함)">
+    
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
     <style>
         :root {
             --primary-color: #1a365d; 
@@ -23,6 +22,7 @@
             --bg-color: #f7fafc;
             --white: #ffffff;
             --border-color: #e2e8f0;
+            --table-header: #edf2f7;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,34 +31,37 @@
             font-family: 'Pretendard', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
-            line-height: 1.7;
-            font-size: 17px;
+            line-height: 1.6;
+            font-size: 16px;
             word-break: keep-all;
         }
 
         .container {
             width: 100%;
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
             background-color: var(--white);
-            padding: 24px 20px 40px 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 32px 20px 40px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
+        /* 헤더 스타일 */
         header {
             border-bottom: 3px solid var(--primary-color);
-            padding-bottom: 16px;
-            margin-bottom: 32px;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            text-align: center;
         }
-
-        .subtitle {
-            font-size: 15px;
+        .doc-type {
+            font-size: 14px;
             color: var(--secondary-color);
-            font-weight: 700;
-            margin-bottom: 8px;
-            display: block;
+            font-weight: 800;
+            border: 1px solid var(--secondary-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 12px;
         }
-
         h1 {
             font-size: 24px;
             font-weight: 800;
@@ -67,42 +70,93 @@
             color: var(--primary-color);
         }
 
-        section { margin-bottom: 40px; }
-
-        h2 {
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--primary-color);
-            border-left: 5px solid var(--secondary-color);
-            padding-left: 12px;
-            margin-bottom: 20px;
+        /* 목차 박스 */
+        .toc-box {
+            border: 2px solid var(--primary-color);
+            padding: 20px;
+            margin-bottom: 40px;
+            background-color: var(--white);
         }
-
-        h3 {
+        .toc-title {
+            text-align: center;
             font-size: 18px;
-            font-weight: 700;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+        .toc-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+        .toc-list li {
+            font-size: 15px;
+            margin-bottom: 8px;
             color: var(--text-main);
-            margin-top: 24px;
-            margin-bottom: 12px;
-            background-color: #edf2f7;
+            font-weight: 500;
+        }
+
+        /* 섹션 및 제목 */
+        section { margin-bottom: 40px; }
+        h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--white);
+            background-color: var(--primary-color);
             padding: 8px 12px;
-            border-radius: 6px;
+            margin-bottom: 16px;
+            border-radius: 4px;
         }
-
-        p { margin-bottom: 16px; color: var(--text-muted); }
+        p { margin-bottom: 16px; color: var(--text-main); }
         ul { padding-left: 20px; margin-bottom: 16px; }
-        li { margin-bottom: 10px; color: var(--text-muted); }
-        li strong { color: var(--text-main); }
+        li { margin-bottom: 8px; color: var(--text-main); }
 
-        /* 데이터 강조 박스 */
-        .data-box {
-            background-color: #fff5f5;
-            border-left: 4px solid var(--accent-color);
-            padding: 16px;
-            margin-bottom: 20px;
-            font-size: 16px;
+        /* 요약 박스 */
+        .summary-box {
+            background-color: #f0f4f8;
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            margin-bottom: 24px;
         }
-        .data-box strong { color: var(--accent-color); }
+        .quote {
+            font-style: italic;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        /* 데이터 테이블 */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+        table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: var(--table-header);
+            color: var(--primary-color);
+            font-weight: 700;
+            text-align: center;
+        }
+        .td-highlight {
+            background-color: #ebf8ff;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
 
         /* 로드맵 타임라인 */
         .roadmap { margin-top: 16px; border-left: 2px solid var(--border-color); padding-left: 16px; }
@@ -118,27 +172,15 @@
             background-color: var(--secondary-color);
         }
         .roadmap-title { font-weight: 700; color: var(--primary-color); margin-bottom: 4px; }
-        
-        /* 예산 박스 */
-        .budget-box {
-            background-color: #ebf8ff;
-            border: 1px solid #bee3f8;
-            border-radius: 8px;
-            padding: 20px;
-        }
-        .budget-total { font-size: 19px; font-weight: 800; color: var(--secondary-color); text-align: right; margin-top: 16px; border-top: 1px dashed #bee3f8; padding-top: 16px; }
 
-        /* FAQ 박스 (카드형 및 키워드 분리 UI) */
+        /* FAQ 박스 UI (복원 및 고도화) */
         .faq-item {
             background-color: #f8fafc;
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 16px;
             margin-bottom: 16px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
         }
-        
-        /* Flexbox 오작동 원천 차단: position과 padding을 이용한 안정적인 레이아웃 */
         .faq-q {
             position: relative;
             padding-left: 24px;
@@ -150,17 +192,15 @@
         .faq-q::before {
             content: 'Q.';
             position: absolute;
-            left: 0;
-            top: 0;
+            left: 0; top: 0;
             color: var(--secondary-color);
             font-weight: 900;
         }
-        
         .faq-a {
             position: relative;
             padding-left: 24px;
             color: var(--text-muted);
-            font-size: 16px;
+            font-size: 15px;
             border-top: 1px dashed #cbd5e0;
             padding-top: 12px;
             line-height: 1.6;
@@ -168,13 +208,10 @@
         .faq-a::before {
             content: 'A.';
             position: absolute;
-            left: 0;
-            top: 12px;
+            left: 0; top: 12px;
             color: var(--accent-color);
             font-weight: 900;
         }
-        
-        /* 새롭게 추가된 하단 핵심 키워드 박스 */
         .faq-keyword {
             display: inline-block;
             background-color: #ebf8ff;
@@ -187,115 +224,241 @@
             margin-left: 24px;
             border: 1px solid #bee3f8;
         }
+
+        /* 풋터 */
+        footer { margin-top: 48px; border-top: 2px solid var(--primary-color); padding-top: 24px; }
+        .footer-profile {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .footer-name { font-size: 18px; font-weight: 800; color: var(--primary-color); margin-bottom: 8px; }
+        .footer-history { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <span class="subtitle">정책 제안서 (요약본)</span>
-            <h1>경기도형 교실 안전망 구축 및 공교육 정상화 방안</h1>
-            <p style="margin-top: 12px; font-size: 16px; color: var(--text-muted); font-weight: 500;">
-                - 혐오 알고리즘 차단 및 교원 훈육 권한 시스템 이관 -
+            <span class="doc-type">정책제안서</span>
+            <h1>유은혜 후보 '숨 쉬는 학교' 비전 완성을 위한<br>경기도형 교실 안전망 구축 방안</h1>
+            <p style="margin-top: 12px; font-size: 15px; color: var(--text-muted);">
+                - 학생 디지털 문해력 강화 및 교원 훈육·중재 권한 행정 이관을 중심으로 -
             </p>
         </header>
 
+        <div class="toc-box">
+            <div class="toc-title">【 목 차 】</div>
+            <ul class="toc-list">
+                <li>I. 핵심 제안 요약</li>
+                <li>II. 현황 분석 - 교실 생태계의 구조적 사각지대</li>
+                <li>III. 해외 교육행정 선진 사례 및 시사점</li>
+                <li>IV. 2대 핵심 제도 개선 제안 (현행 및 개선안 비교)</li>
+                <li>V. 단계별 실행 로드맵 (임기 내 추진 계획)</li>
+                <li>VI. 소요 예산안</li>
+                <li>VII. 예상 질의응답 (FAQ)</li>
+                <li>VIII. 정책적 기대효과 및 종합 제언</li>
+            </ul>
+        </div>
+
         <section>
-            <h2>1. 제안 배경: 무너진 교실 생태계</h2>
-            <div class="data-box">
-                <p style="margin-bottom: 8px;"><strong>[2025년 최신 교육계 데이터]</strong></p>
+            <h2>I. 핵심 제안 요약</h2>
+            <div class="summary-box">
+                <p class="quote">"관료주의를 타파하고, 교사의 가르칠 권리와 학생의 배울 권리를 회복하는 '숨 쉬는 학교'를 만들겠습니다."</p>
+                <p style="text-align: right; font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">- 유은혜 경기도교육감 예비후보 출마 선언 중 -</p>
                 <ul style="margin-bottom: 0;">
-                    <li>초등학생 학교폭력 피해율 <strong>5.0% (역대 최고치)</strong> 및 저연령 사이버폭력 급증 (교육부, 2025.1차 실태조사)</li>
-                    <li>우울증 및 불안장애를 겪는 교사 <strong>5년 만에 2.3배 폭증</strong> (건강보험심사평가원, 2025)</li>
+                    <li><strong>문제 의식:</strong> 시설 및 예산 중심의 물리적 지원만으로는 자극적인 미디어 환경과 악성 민원에 노출된 공교육의 근본적 위기를 극복하기 어렵습니다.</li>
+                    <li><strong>해결 방향:</strong> 정서 지원 중심의 '학교 안 학교' 공약과 완벽한 시너지를 내기 위해, 교권을 실질적으로 보호하는 <strong>'제도적·행정적 보호망'</strong>이 결합되어야 합니다.</li>
+                    <li><strong>2대 핵심 제안:</strong> 
+                        <br>① 학생 대상 <b>'디지털 미디어 문해력(인지 방어력) 교육'</b> 정규화
+                        <br>② 교원 보호를 위한 교육지원청 직속 <b>'갈등 중재 전담센터'</b> 신설</li>
                 </ul>
             </div>
-            <p>현재 교실은 무분별한 혐오 콘텐츠 알고리즘에 무방비로 노출된 학생들과, 아동학대 무고 리스크로 인해 훈육을 포기한 '방어적 환경'의 교사들이 정면충돌하고 있는 구조적 재난 상황입니다.</p>
         </section>
 
         <section>
-            <h2>2. 핵심 공약 (해결 방안)</h2>
-            <h3>[정책 1] 디지털 미디어 문해력(방어력) 정규 교과 편성</h3>
-            <ul>
-                <li><strong>내용:</strong> 무조건적인 금지가 아닌, 스마트폰 알고리즘의 조작 원리와 딥페이크 등 거짓 정보를 스스로 판별하는 '정보 방어력' 교육.</li>
-                <li><strong>실행:</strong> 기존 교과 시수를 축소하지 않고, <strong>'창의적 체험활동' 및 '자유학기제' 시간을 활용</strong>하여 교육청이 파견한 <strong>외부 미디어 전문 강사</strong>가 전담 진행. (교원 업무 가중 원천 차단)</li>
-                <li><strong>효과:</strong> 혐오 밈(Meme)을 단순 놀이가 아닌 '왜곡된 정보'로 인지하게 하여 청소년 극단화 원천 차단.</li>
-            </ul>
-
-            <h3>[정책 2] 교육지원청 직속 '학교 갈등 중재 전담센터' 신설</h3>
-            <ul>
-                <li><strong>내용:</strong> 경기도 25개 지원청별 심리상담사, 법률자문 등으로 구성된 행동 중재 전담팀(BIST) 신설.</li>
-                <li><strong>효과:</strong> 문제 행동 발생 시 교사가 직접 대립하지 않고 즉시 전담팀이 개입. 교사는 철저히 <strong>'학습과 안전'</strong>에만 집중하도록 시스템 분리.</li>
-            </ul>
+            <h2>II. 현황 분석 - 교실 생태계의 구조적 사각지대</h2>
+            <div class="table-wrapper">
+                <table>
+                    <colgroup>
+                        <col style="width: 25%;">
+                        <col style="width: 75%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>현행 제도의 한계 및 문제점</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center; font-weight: 700;">학생 측면<br>(유해 미디어)</td>
+                            <td>수익 창출 목적의 자극적 매체 및 혐오 표현에 무방비로 노출되며, 이를 교실 내에서 여과 없이 모방하여 교권 및 학생 인권을 심각하게 침해함. (초등 학폭 피해율 5.0% 역대 최고치 기록)</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center; font-weight: 700;">교원 측면<br>(교육 위축)</td>
+                            <td>아동학대 무고 등 법적 쟁송의 위험성으로 인해 학생의 문제 행동을 적극적으로 지도하지 못하는 소극적·방어적 교육 환경 조성. 교원 개인에게 학습 지도와 갈등 중재 책임이 모두 전가됨.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section>
-            <h2>3. 구체적 실현 방안 (실행 로드맵)</h2>
-            <p>본 공약은 별도의 국회 법 개정 없이 <strong>경기도 교육감의 직권(조례 제정 및 지침 변경)</strong>만으로 즉시 실행 가능합니다.</p>
+            <h2>III. 해외 교육행정 선진 사례 및 시사점</h2>
+            <div class="table-wrapper">
+                <table>
+                    <colgroup>
+                        <col style="width: 20%;">
+                        <col style="width: 80%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>국가</th>
+                            <th>핵심 정책 및 시사점</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center; font-weight: 700;">핀란드</td>
+                            <td>
+                                <strong>미디어 리터러시 정규 교과 편성</strong><br>
+                                혐오 발언을 단순한 도덕적 일탈이 아닌 '정보 조작'의 관점에서 접근. 학생 스스로 미디어의 편향성을 비판적으로 수용하도록 국가 차원의 교육 가이드북 배포 및 훈련 실시.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center; font-weight: 700;">미국</td>
+                            <td>
+                                <strong>교육구 산하 행동지원 전담팀(PBIS) 운영</strong><br>
+                                교실 내 갈등 상황 발생 시 일선 교사가 직접 대립하지 않음. 해당 학군 소속의 임상심리사, 갈등 중재 전문가로 구성된 전담팀이 즉각 투입되어 중재 및 사후 관리 전담.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>IV. 2대 핵심 제도 개선 제안 (현행 및 개선안 비교)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <colgroup>
+                        <col style="width: 25%;">
+                        <col style="width: 37%;">
+                        <col style="width: 38%;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>정책명</th>
+                            <th>현행 방식 (기존)</th>
+                            <th>개선 방안 (신규 도입)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: center; font-weight: 700;">1. 디지털 미디어 문해력 교육 정규화</td>
+                            <td>"나쁜 말 쓰지 마라"는 사후적, 억압적 도덕 훈육 위주로 학생의 자발적 행동 변화 유도에 한계.</td>
+                            <td class="td-highlight">미디어의 상업적 구조를 이해하고 유해 정보를 스스로 차단하는 능동적 사전 인지 교육 실시.</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center; font-weight: 700;">2. 학교 갈등 중재 전담센터 신설</td>
+                            <td>교사 개인이 학부모의 악성 민원 대응 및 법적 분쟁의 최전선에 노출됨.</td>
+                            <td class="td-highlight">경기도 25개 지원청 산하 전문가 전담팀 신설. 사안 중재 및 행정적 처리 권한을 전면 이관.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 15px; color: var(--accent-color); font-weight: 700; margin-top: 12px;">
+                💡 정책 연계점: 유은혜 후보의 '학교 안 학교' 정책이 정서적 치유를 담당한다면, 본 제안은 행정적 보호망을 제공하여 입체적인 공교육 정상화 체계를 완성합니다.
+            </p>
+        </section>
+
+        <section>
+            <h2>V. 단계별 실행 로드맵 (임기 내 추진 계획)</h2>
+            <p>본 정책은 상위법 개정 없이 <strong>경기도 교육감의 직권(조례 제정 및 행정기구 개편)</strong>만으로 즉시 추진 가능한 현실적 대안입니다.</p>
             <div class="roadmap">
                 <div class="roadmap-item">
-                    <div class="roadmap-title">1단계 (취임 1년 차) : 인프라 구축</div>
-                    <p style="font-size: 15px; margin-bottom: 0;">교육청 내 전담 TF 발족, 디지털 문해력 교재 개발, 기존 WEE센터 통폐합을 통한 전담센터 인력 확보.</p>
+                    <div class="roadmap-title">1단계 (취임 1년 차) : 인프라 구축 및 전담 기구 출범</div>
+                    <p style="font-size: 15px; margin-bottom: 0;">기존 WEE센터 및 학폭대책심의기구를 재편하여 25개 교육지원청별 '갈등 중재 전담센터' 전문 인력 확보.</p>
                 </div>
                 <div class="roadmap-item">
-                    <div class="roadmap-title">2단계 (취임 2년 차) : 선도 학교 시범 운영</div>
-                    <p style="font-size: 15px; margin-bottom: 0;">도내 5개 지원청 대상 시범 운영 및 교사용 '중재 원클릭 이관 시스템' 전산망 테스트.</p>
+                    <div class="roadmap-title">2단계 (취임 2년 차) : 선도 지구 시범 운영</div>
+                    <p style="font-size: 15px; margin-bottom: 0;">도내 5개 교육지원청 시범 운영. 교원이 일선 현장에서 전담팀으로 신속하게 사안을 접수할 수 있는 원스톱(One-Stop) 이관 시스템 구축.</p>
                 </div>
                 <div class="roadmap-item">
-                    <div class="roadmap-title">3단계 (취임 3~4년 차) : 경기도 전역 확대</div>
-                    <p style="font-size: 15px; margin-bottom: 0;">25개 전 교육지원청 확대 적용 및 타 시도 교육청 성과 전파.</p>
+                    <div class="roadmap-title">3단계 (취임 3~4년 차) : 경기도 전역 확대 및 체계 고도화</div>
+                    <p style="font-size: 15px; margin-bottom: 0;">시범 운영 성과 분석을 바탕으로 경기도 25개 전 교육지원청 100% 확대 적용 및 우수 사례 전파.</p>
                 </div>
             </div>
         </section>
 
         <section>
-            <h2>4. 소요 예산안</h2>
-            <p>경기도 교육청 연간 예산(약 22조 원) 내에서 효율적으로 편성 가능합니다.</p>
-            <div class="budget-box">
-                <ul>
-                    <li>갈등 중재 전담센터 운영 (25개 지원청): 약 60~80억 원</li>
-                    <li>디지털 교육 콘텐츠 및 교재 개발: 약 15억 원</li>
-                    <li>전산 인프라 및 교원 연수: 약 15억 원</li>
-                </ul>
-                <div class="budget-total">초기 연간 추정 예산: 약 90억 ~ 110억 원</div>
+            <h2>VI. 소요 예산안</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>예산 항목 (연간 추정치)</th>
+                            <th>금액</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>갈등 중재 전담센터 운영비 (25개 지원청 × 전문 인력)</td>
+                            <td style="text-align: right;">약 60~80억 원</td>
+                        </tr>
+                        <tr>
+                            <td>초기 전산망 구축, 콘텐츠 개발 및 교직원 연수비</td>
+                            <td style="text-align: right;">약 30억 원</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center; font-weight: 700; color: var(--primary-color);">초기 연간 총 소요 예산</td>
+                            <td style="text-align: right; font-weight: 800; color: var(--secondary-color);">약 90억 ~ 110억 원</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
-<section>
-            <h2>5. 예상 질의응답 (FAQ)</h2>
+        <section>
+            <h2>VII. 예상 질의응답 (FAQ)</h2>
             <div class="faq-item">
-                <div class="faq-q">기존의 정보 윤리 교육이나 학교폭력 예방 교육과 무엇이 다릅니까?</div>
+                <div class="faq-q">기존의 정보 통신 윤리 교육이나 학교폭력 예방 교육과 어떤 차별성이 있습니까?</div>
                 <div class="faq-a">
-                    <div>기존 교육이 "도덕적으로 행동하자"는 사후 지침이라면, 본 정책은 학생들이 알고리즘의 수익 구조에 이용당하고 있음을 미리 인지시키는 것입니다.</div>
+                    <div>기존 교육이 "올바르게 행동하자"는 도덕적 훈육 중심의 사후 처방이라면, 본 정책은 학생 스스로 미디어의 상업적 조종 구조를 이해하고 유해 정보를 비판적으로 차단하게 하는 능동적 예방 교육입니다.</div>
                 </div>
-                <div class="faq-keyword">🎯 핵심: 사전 인지 방어 교육</div>
+                <div class="faq-keyword">🎯 핵심: 도덕적 훈육이 아닌 능동적 사전 인지 방어 교육</div>
             </div>
             
             <div class="faq-item">
-                <div class="faq-q">갈등 중재 전담팀 신설은 교사의 훈육 권한을 빼앗는 것 아닙니까?</div>
+                <div class="faq-q">갈등 중재 전담센터 신설이 오히려 교원의 학생 지도 권한을 축소하는 것은 아닙니까?</div>
                 <div class="faq-a">
-                    <div>아닙니다. 악성 민원과 법적 분쟁의 타겟이 '교사 개인'이 되는 현행 구조를 깨고, 모든 훈육의 법적 책임을 '교육청(기관)'이 짊어지게 하는 것입니다.</div>
+                    <div>전혀 그렇지 않습니다. 악성 민원과 법적 분쟁의 타겟이 '교원 개인'이 되는 현행의 불합리한 구조를 타파하고, 사안 중재에 따른 모든 법적·행정적 책임을 '교육청(기관)'으로 전면 이관하는 가장 실질적인 교원 보호 제도입니다.</div>
                 </div>
-                <div class="faq-keyword">🛡️ 핵심: 실질적 교권 보호 및 책임 이관</div>
+                <div class="faq-keyword">🛡️ 핵심: 교원 개인의 법적 리스크 해소 및 교육청 책임 이관</div>
             </div>
         </section>
 
         <section>
-            <h2>6. 기대 효과 (선거 전략 가치)</h2>
+            <h2>VIII. 정책적 기대효과 및 종합 제언</h2>
             <ul>
-                <li><strong>교사/학부모 쌍끌이 지지:</strong> 교사에게는 압도적 교권 보호를, 학부모에게는 스마트폰 유해 환경으로부터의 안전 보장을 제공합니다.</li>
-                <li><strong>이념 프레임 탈피:</strong> 소모적인 남녀 갈등, 학생인권조례 논쟁을 우회하여 <strong>'유능하고 혁신적인 행정가'</strong> 이미지를 굳힙니다.</li>
+                <li><strong>현장 맞춤형 교권 및 학습권 동시 보장 (쌍끌이 지지 확보):</strong> 현장 교원에게는 가장 절실한 제도적 방파제를 제공하고, 학부모에게는 스마트폰 유해 환경으로부터 안전한 공교육이라는 강력한 신뢰를 회복하여 선거 지지 기반을 대폭 확장합니다.</li>
+                <li><strong>소모적 이념 갈등 프레임 차단:</strong> 기존의 학생인권조례 찬반이나 젠더 갈등 구도에서 탈피하여, '통제 불가능한 디지털 환경으로부터 아이들을 구출하는 유능하고 미래지향적인 행정가'의 이미지를 확고히 선점할 수 있습니다.</li>
+                <li><strong>행정 효율성 극대화:</strong> 신규 예산을 방만하게 편성하는 대신, 기존 교육지원청 내 유관 기구를 통합·재편함으로써 합리적인 예산 투입 대비 정책 체감도를 극대화합니다.</li>
             </ul>
         </section>
 
         <footer>
-<div style="background-color: #f7fafc; border-top: 2px solid var(--primary-color); padding: 16px; text-align: left; border-radius: 4px; margin-top: 24px;">
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700;">[정책 제안자]</p>
-                <p style="font-size: 16px; font-weight: 800; color: var(--primary-color); margin-bottom: 2px;">김 민 호</p>
-                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 0;">
+            <div class="footer-profile">
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700;">[기획 및 제안]</p>
+                <p class="footer-name">김 민 호</p>
+                <div class="footer-history">
                     - 前 국회의원 비서관<br>
                     - 前 경기도 청년참여기구 위원<br>
-                    - 용인시 청소년 사회적경제 교육강사 양성과정 수료<br></p><br>
-
-            <p>본 제안서는 모바일 환경에 최적화되어 작성되었습니다.</p>
+                </div>
+            </div>
+            <p style="margin-top: 16px; font-size: 13px; color: #a0aec0; text-align: center;">
+                본 문서는 모바일 환경에 최적화된 반응형 웹으로 제작되었습니다.
+            </p>
         </footer>
     </div>
 </body>
